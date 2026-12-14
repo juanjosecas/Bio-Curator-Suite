@@ -3,12 +3,14 @@ requires=['setuptools>=68']
 build-backend='setuptools.build_meta'
 [project]
 name='bio-curator-suite'
-version='0.1.0'
+version='0.2.0'
 requires-python='>=3.11'
 dependencies=['pandas','numpy','pydantic>=2','openpyxl','xlrd','pint','rdkit','h5py']
 [project.optional-dependencies]
 singlecell=['anndata','scipy']
 semantic=['sentence-transformers','openai']
+huggingface=['sentence-transformers>=3','transformers>=4.45','datasets>=3','torch>=2','pyarrow']
 test=['pytest']
 [project.scripts]
 bio-curate='bio_curator_suite.cli:main'
+bio-profile='bio_curator_suite.hf_cli:main'
